@@ -10,3 +10,5 @@ vel_x = 0;
 vel_y = 0;
 
 turn_response = 0.5;
+
+collision_buffer = 0.75;

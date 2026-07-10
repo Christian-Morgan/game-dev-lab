@@ -1,6 +1,6 @@
 {
   "$GMProject":"v1",
-  "%Name":"One_Room_Ability_Dual",
+  "%Name":"one_room_ability_duel",
   "AudioGroups":[
     {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
@@ -11,6 +11,7 @@
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"Characters","folderPath":"folders/Characters.yy","name":"Characters","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Sprite Sheets","folderPath":"folders/Sprite Sheets.yy","name":"Sprite Sheets","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sprites","folderPath":"folders/Sprites.yy","name":"Sprites","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[],
@@ -20,11 +21,17 @@
   "MetaData":{
     "IDEVersion":"2024.14.4.222",
   },
-  "name":"One_Room_Ability_Dual",
+  "name":"one_room_ability_duel",
   "resources":[
+    {"id":{"name":"obj_controller","path":"objects/obj_controller/obj_controller.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
+    {"id":{"name":"obj_wall_collision","path":"objects/obj_wall_collision/obj_wall_collision.yy",},},
+    {"id":{"name":"obj_wall","path":"objects/obj_wall/obj_wall.yy",},},
     {"id":{"name":"lvl_1","path":"rooms/lvl_1/lvl_1.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
+    {"id":{"name":"spr_wall","path":"sprites/spr_wall/spr_wall.yy",},},
+    {"id":{"name":"sprsh_room_walls","path":"sprites/sprsh_room_walls/sprsh_room_walls.yy",},},
+    {"id":{"name":"ts_floor_walls","path":"tilesets/ts_floor_walls/ts_floor_walls.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
