@@ -1,25 +1,25 @@
 {
   "$GMSprite":"v2",
   "%Name":"sprsh_room_walls",
-  "bboxMode":0,
-  "bbox_bottom":63,
-  "bbox_left":0,
+  "bboxMode":2,
+  "bbox_bottom":23,
+  "bbox_left":64,
   "bbox_right":79,
-  "bbox_top":0,
+  "bbox_top":16,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"c2bbd357-c862-4514-b48f-5af9f2334a8f","name":"c2bbd357-c862-4514-b48f-5af9f2334a8f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"5abdf2fd-4932-4d10-9757-5417aaf0adbf","name":"5abdf2fd-4932-4d10-9757-5417aaf0adbf","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":64,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"10110bd4-7552-4c61-9098-a55827c3a057","blendMode":0,"displayName":"default","isLocked":false,"name":"10110bd4-7552-4c61-9098-a55827c3a057","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"8bf67c0b-33f6-4816-8181-d770435bf396","blendMode":0,"displayName":"default","isLocked":false,"name":"8bf67c0b-33f6-4816-8181-d770435bf396","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sprsh_room_walls",
   "nineSlice":null,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c2bbd357-c862-4514-b48f-5af9f2334a8f","path":"sprites/sprsh_room_walls/sprsh_room_walls.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"37dbfd20-a5b7-4275-8474-63cdd185d37d","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5abdf2fd-4932-4d10-9757-5417aaf0adbf","path":"sprites/sprsh_room_walls/sprsh_room_walls.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"16721518-9333-4e68-82df-53022ffb0435","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":80,
+  "width":96,
 }
