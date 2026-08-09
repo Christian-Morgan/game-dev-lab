@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_q_close_attack",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_q_close_attack",
+  "parent":{
+    "name":"one_room_ability_duel",
+    "path":"one_room_ability_duel.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
