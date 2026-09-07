@@ -149,7 +149,10 @@ if (
 
         _bullet.start_x = _bullet_x;
         _bullet.start_y = _bullet_y;
-        _bullet.max_distance = aimer_length;
+        _bullet.max_distance = max(
+    0,
+    aimer_length - aimer_start_offset
+);
     } else {
     scr_q_close_attack(
         x,
@@ -371,34 +374,64 @@ if (vel_y != 0) {
     y += vel_y;
 }
 
+
 // Q close attack recoil
 
 if (abs(q_recoil_x) > 0.01) {
-    if (!place_meeting(
+
+    if (place_meeting(
         x + q_recoil_x,
         y,
         obj_wall
     )) {
-        x += q_recoil_x;
-    } else {
+
+        while (
+            !place_meeting(
+                x + sign(q_recoil_x),
+                y,
+                obj_wall
+            )
+        ) {
+            x += sign(q_recoil_x);
+        }
+
         q_recoil_x = 0;
+
+    } else {
+        x += q_recoil_x;
     }
 }
 
+
 if (abs(q_recoil_y) > 0.01) {
-    if (!place_meeting(
+
+    if (place_meeting(
         x,
         y + q_recoil_y,
         obj_wall
     )) {
-        y += q_recoil_y;
-    } else {
+
+        while (
+            !place_meeting(
+                x,
+                y + sign(q_recoil_y),
+                obj_wall
+            )
+        ) {
+            y += sign(q_recoil_y);
+        }
+
         q_recoil_y = 0;
+
+    } else {
+        y += q_recoil_y;
     }
 }
 
+
 q_recoil_x *= q_recoil_friction;
 q_recoil_y *= q_recoil_friction;
+
 
 if (abs(q_recoil_x) < 0.05) {
     q_recoil_x = 0;
@@ -526,11 +559,19 @@ if (
     // Limit the aimer to your allowed minimum
     // and maximum range
 
-    aimer_length = clamp(
-        _mouse_distance,
-        aimer_min_distance,
-        aimer_max_distance
-    );
+	var _close_aimer_length =
+	    sprite_get_width(spr_q_aimer_head_close_1);
+
+	var _ranged_min_length = max(
+	    aimer_min_distance,
+	    _close_aimer_length + 1
+	);
+
+	aimer_length = clamp(
+	    _mouse_distance,
+	    _ranged_min_length,
+	    aimer_max_distance
+	);
 
 
     // --------------------------------------------------------
@@ -667,7 +708,9 @@ if (
     _boom.out_speed = w_out_speed;
     _boom.return_speed = w_return_speed;
 
+	// Start the boomerang at full outward speed
 
+	_boom.current_speed = w_out_speed;
     // Combat values
 
     _boom.damage = w_damage;

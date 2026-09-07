@@ -101,7 +101,7 @@ q_close_half_width = 28;
 
 // Ranged attack
 
-q_ranged_damage = 15;
+q_ranged_damage = 1;
 q_ranged_speed = 12;
 
 
@@ -118,7 +118,7 @@ aimer_max_distance = 320;
 q_recoil_x = 0;
 q_recoil_y = 0;
 
-q_close_recoil = 8;
+q_close_recoil = 12;
 q_recoil_friction = 0.75;
 
 
@@ -134,3 +134,17 @@ w_damage = 1;
 w_catch_distance = 20;
 
 w_start_offset = aimer_start_offset;
+
+
+
+
+
+if ((display_aa & 8) != 0) {
+    display_reset(8, true);
+}
+else if ((display_aa & 4) != 0) {
+    display_reset(4, true);
+}
+else if ((display_aa & 2) != 0) {
+    display_reset(2, true);
+}

@@ -3,54 +3,105 @@
 // ============================================================
 
 
-// Player who threw this boomerang
+// The player who threw the boomerang
 
 owner = noone;
 
 
-// false means flying outward
-// true means returning
+// ------------------------------------------------------------
+// MOVEMENT STATE
+//
+// false = travelling outward
+// true  = returning to the player
+// ------------------------------------------------------------
 
 returning = false;
 
 
-// Original throw direction
+// Direction selected when the boomerang was thrown
 
 travel_angle = 0;
 
 
-// Position where the throw started
+// Position where the boomerang started
 
 start_x = x;
 start_y = y;
 
 
-// How far outward the boomerang should travel
+// Distance selected using the aiming arrow
 
 max_distance = 0;
 
 
-// Constant outward speed
+// ============================================================
+// SPEED SETTINGS
+// ============================================================
+
+
+// Full speed while travelling outward
 
 out_speed = 12;
 
 
-// Constant return speed
+// Current movement speed.
+//
+// This changes while the boomerang slows down
+// and speeds back up.
 
-return_speed = 14;
+current_speed = out_speed;
 
 
-// Distance from the player at which
-// the boomerang counts as caught
+// Full speed while returning
+
+return_speed = 16;
+
+
+// Lowest speed reached at the turnaround point.
+//
+// Do not make this 0 unless you want the boomerang
+// to briefly appear stationary.
+
+turn_speed = 2;
+
+
+// How far before the arrow tip the boomerang
+// should begin slowing down.
+
+slowdown_distance = 80;
+
+
+// How quickly the boomerang loses speed
+// while approaching the turnaround point.
+
+out_deceleration = 0.7;
+
+
+// How quickly the boomerang accelerates
+// after beginning its return.
+
+return_acceleration = 0.8;
+
+
+// Distance at which the player catches it
 
 catch_distance = 20;
 
 
-// Damage dealt by the boomerang
+// Damage
 
 damage = 1;
 
 
-// Visual rotation speed
+// Visual sprite rotation speed
 
 spin_speed = 20;
+
+// Enemies hit while travelling outward
+
+hit_outward = ds_list_create();
+
+
+// Enemies hit while returning
+
+hit_return = ds_list_create();

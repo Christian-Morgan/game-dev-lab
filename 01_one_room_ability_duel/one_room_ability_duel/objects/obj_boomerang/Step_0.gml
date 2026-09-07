@@ -4,10 +4,7 @@
 
 
 // ------------------------------------------------------------
-// MAKE SURE THE OWNER STILL EXISTS
-//
-// If the player instance disappeared, there is nothing
-// for the boomerang to return to.
+// MAKE SURE THE PLAYER STILL EXISTS
 // ------------------------------------------------------------
 
 if (!instance_exists(owner)) {
@@ -20,20 +17,22 @@ if (!instance_exists(owner)) {
 // VISUAL SPIN
 //
 // This only rotates the sprite.
-// It does not affect movement direction or movement speed.
+//
+// It does not affect the direction the boomerang
+// actually travels.
 // ------------------------------------------------------------
 
 image_angle += spin_speed;
 
 
 // ============================================================
-// OUTGOING
+// OUTWARD FLIGHT
 // ============================================================
 
 if (!returning) {
 
     // --------------------------------------------------------
-    // FIND HOW FAR THE BOOMERANG HAS ALREADY TRAVELLED
+    // FIND HOW FAR THE BOOMERANG HAS TRAVELLED
     // --------------------------------------------------------
 
     var _travelled = point_distance(
@@ -44,69 +43,153 @@ if (!returning) {
     );
 
 
-    // Distance still remaining before reaching
-    // the tip of the aimer
+    // Find how much distance remains before reaching
+    // the end of the aiming arrow.
 
     var _remaining =
         max_distance
         - _travelled;
 
 
-    // --------------------------------------------------------
-    // REACHED THE END OF THE THROW
+    // ========================================================
+    // SLOWDOWN ZONE
     //
-    // If the boomerang would pass the target this step,
-    // place it exactly at the target instead.
-    //
-    // This prevents overshooting.
-    // --------------------------------------------------------
+    // Once the boomerang gets close enough to the
+    // end of the aiming arrow, begin reducing its speed.
+    // ========================================================
 
-    if (_remaining <= out_speed) {
+    if (_remaining <= slowdown_distance) {
 
-        // Put the boomerang exactly at the selected
-        // turnaround point
-
-        x = start_x + lengthdir_x(
-            max_distance,
-            travel_angle
+        current_speed = max(
+            turn_speed,
+            current_speed
+            - out_deceleration
         );
-
-        y = start_y + lengthdir_y(
-            max_distance,
-            travel_angle
-        );
-
-
-        // Immediately switch to returning
-
-        returning = true;
     }
 
     else {
 
-        // ----------------------------------------------------
-        // NORMAL OUTWARD MOVEMENT
-        //
-        // This is a constant amount every single step.
-        //
-        // There is no slowing down.
-        // ----------------------------------------------------
+        // Before entering the slowdown zone,
+        // travel at full throwing speed.
 
-        x += lengthdir_x(
-            out_speed,
-            travel_angle
-        );
-
-        y += lengthdir_y(
-            out_speed,
-            travel_angle
-        );
+        current_speed = out_speed;
     }
+
+	// ========================================================
+	// MOVE OUTWARD
+	//
+	// Move in small increments so the boomerang can stop
+	// directly against a wall without leaving a large gap.
+	// ========================================================
+
+	var _move_amount = min(
+	    current_speed,
+	    max(0, _remaining)
+	);
+
+	var _move_left = _move_amount;
+	var _hit_wall = false;
+
+
+	while (_move_left > 0) {
+
+	    var _step = min(
+	        1,
+	        _move_left
+	    );
+
+	    var _next_x = x + lengthdir_x(
+	        _step,
+	        travel_angle
+	    );
+
+	    var _next_y = y + lengthdir_y(
+	        _step,
+	        travel_angle
+	    );
+
+
+	    // Check enemy
+
+	    var _enemy = instance_place(
+	        _next_x,
+	        _next_y,
+	        obj_enemy
+	    );
+
+	    if (_enemy != noone) {
+
+	        if (
+	            ds_list_find_index(
+	                hit_outward,
+	                _enemy.id
+	            ) == -1
+	        ) {
+
+	            _enemy.hp -= damage;
+
+	            ds_list_add(
+	                hit_outward,
+	                _enemy.id
+	            );
+	        }
+	    }
+
+
+	    // Check wall
+
+	    if (place_meeting(
+	        _next_x,
+	        _next_y,
+	        obj_wall
+	    )) {
+
+	        _hit_wall = true;
+	        break;
+	    }
+
+
+	    x = _next_x;
+	    y = _next_y;
+
+	    _move_left -= _step;
+	}
+
+
+	// ========================================================
+	// BEGIN RETURNING
+	// ========================================================
+
+	if (_hit_wall) {
+
+	    returning = true;
+	    current_speed = turn_speed;
+
+	}
+	else if (_remaining <= current_speed) {
+
+	    // Snap exactly to the intended arrow endpoint.
+	    // There was no wall blocking it.
+
+	    x = start_x + lengthdir_x(
+	        max_distance,
+	        travel_angle
+	    );
+
+	    y = start_y + lengthdir_y(
+	        max_distance,
+	        travel_angle
+	    );
+
+	    returning = true;
+	    current_speed = turn_speed;
+	}
+
 }
 
 
 // ============================================================
-// RETURNING
+// RETURNING TO PLAYER
 // ============================================================
 
 else {
@@ -114,11 +197,11 @@ else {
     // --------------------------------------------------------
     // FIND THE PLAYER'S CURRENT POSITION
     //
-    // This is recalculated every step.
+    // This is recalculated every frame.
     //
-    // Therefore the player can move while the boomerang
-    // is returning and the boomerang will follow them.
-    // --------------------------------------------------------
+    // Therefore the boomerang follows the player even
+    // if they move after throwing it.
+    // ------------------------------------------------------------
 
     var _return_angle = point_direction(
         x,
@@ -128,7 +211,7 @@ else {
     );
 
 
-    // Current distance between the boomerang and player
+    // Current distance from the boomerang to the player
 
     var _distance_to_owner = point_distance(
         x,
@@ -138,43 +221,52 @@ else {
     );
 
 
-    // --------------------------------------------------------
+    // ========================================================
     // CATCH THE BOOMERANG
-    // --------------------------------------------------------
+    // ========================================================
 
-    if (
-        _distance_to_owner
-        <= catch_distance
-    ) {
+    if (_distance_to_owner <= catch_distance) {
 
-        // Tell the player that W is available again
+        // Tell the player that W is available again.
 
         owner.w_active = false;
         owner.w_boomerang = noone;
 
 
-        // Remove the boomerang
+        // Destroy the caught boomerang.
 
         instance_destroy();
         exit;
     }
 
 
+    // ========================================================
+    // ACCELERATE DURING THE RETURN
+    //
+    // The boomerang begins the return at turn_speed.
+    //
+    // Every frame it gains speed until it reaches
+    // return_speed.
+    // ========================================================
+
+    current_speed = min(
+        return_speed,
+        current_speed
+        + return_acceleration
+    );
+
+
     // --------------------------------------------------------
-    // MOVE BACK TOWARD THE PLAYER
-    //
-    // Again, this is a constant speed.
-    //
-    // There is no acceleration or slowdown.
+    // MOVE TOWARD THE PLAYER
     // --------------------------------------------------------
 
     x += lengthdir_x(
-        return_speed,
+        current_speed,
         _return_angle
     );
 
     y += lengthdir_y(
-        return_speed,
+        current_speed,
         _return_angle
     );
 }

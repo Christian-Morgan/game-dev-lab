@@ -92,10 +92,11 @@ if (
 
 
     // Width of the arrow head
-
-    var _head_width = sprite_get_width(
-        spr_q_aimer_head_ranged
-    );
+	var _head_width =
+	    sprite_get_width(
+	        spr_q_aimer_head_ranged
+	    )
+	    * 0.25;
 
 
     // Slight overlap prevents a visible gap
@@ -162,51 +163,65 @@ if (
     // FIND THE ARROW HEAD POSITION
     // --------------------------------------------------------
 
-    var _head_distance =
-        _body_length
-        - _overlap;
+	var _head_xoffset =
+	    sprite_get_xoffset(
+	        spr_q_aimer_head_ranged
+	    )
+	    * 0.25;
 
-    var _head_x = _start_x + lengthdir_x(
-        _head_distance,
-        aimer_angle
-    );
+	var _head_forward =
+	    _head_width
+	    - _head_xoffset;
 
-    var _head_y = _start_y + lengthdir_y(
-        _head_distance,
-        aimer_angle
-    );
+	var _head_distance =
+	    _available_length
+	    - _head_forward;
 
+	var _head_x = _start_x + lengthdir_x(
+	    _head_distance,
+	    aimer_angle
+	);
+
+	var _head_y = _start_y + lengthdir_y(
+	    _head_distance,
+	    aimer_angle
+	);
 
     // --------------------------------------------------------
     // DRAW AIM BODY
     // --------------------------------------------------------
 
-    draw_sprite_ext(
-        spr_q_aim_body,
-        0,
-        _start_x,
-        _start_y,
-        _body_scale,
-        1,
-        aimer_angle,
-        c_white,
-        1
-    );
+// DRAW AIM BODY
+
+var _old_filter = gpu_get_texfilter();
+
+gpu_set_texfilter(true);
+
+draw_sprite_ext(
+    spr_q_aim_body,
+    0,
+    _start_x,
+    _start_y,
+    _body_scale,
+    0.25,
+    aimer_angle,
+    c_white,
+    1
+);
 
 
-    // --------------------------------------------------------
-    // DRAW AIM HEAD
-    // --------------------------------------------------------
+// DRAW AIM HEAD
+draw_sprite_ext(
+    spr_q_aimer_head_ranged,
+    aimer_frame,
+    _head_x,
+    _head_y,
+    0.25,
+    0.25,
+    aimer_angle,
+    c_white,
+    1
+);
 
-    draw_sprite_ext(
-        spr_q_aimer_head_ranged,
-        aimer_frame,
-        _head_x,
-        _head_y,
-        1,
-        1,
-        aimer_angle,
-        c_white,
-        1
-    );
+gpu_set_texfilter(_old_filter);
 }
